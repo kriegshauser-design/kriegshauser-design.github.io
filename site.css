@@ -1089,3 +1089,9 @@ body:not(.home-page):not(.info-page):not(:has(.portrait-wrap)) main :is(
     padding-top:160px!important;
   }
 }
+
+/* SITE INTRO DESCRIPTION — globally reduce rendered width by half. */
+.site-intro-description{
+  width:50%!important;
+  max-width:none!important;
+}
