@@ -112,6 +112,9 @@ a:focus-visible,button:focus-visible{outline:1px solid var(--ink);outline-offset
 .hbcu-template-case .hbcu-image-trio{grid-template-columns:repeat(3,minmax(0,1fr))}
 .hbcu-template-case .hbcu-image-pair .template-image,.hbcu-template-case .hbcu-image-trio .template-image{margin:0}
 .hbcu-template-case .hbcu-wide-image{grid-column:1/-1;width:100%;margin-bottom:clamp(80px,12vw,140px)}
+/* Keep the opening HBCU image full-bleed within the case-study content width. */
+.hbcu-template-case > .hbcu-lead-image{display:block;width:100%!important;max-width:none!important;align-self:stretch}
+.hbcu-template-case > .hbcu-lead-image img{display:block;width:100%!important;max-width:none!important;height:auto!important}
 .hbcu-template-case .hbcu-final-image{width:50%;margin-bottom:clamp(80px,12vw,140px)}
 .hbcu-template-case .template-copy{width:50%;max-width:620px}
 @media(max-width:700px){.hbcu-template-case .hbcu-image-pair,.hbcu-template-case .hbcu-image-trio{grid-template-columns:1fr;gap:20px;margin-bottom:64px}.hbcu-template-case .template-copy{width:100%}.hbcu-template-case .hbcu-final-image{width:100%}.hbcu-template-case .hbcu-wide-image{margin-bottom:64px}}
