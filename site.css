@@ -1095,3 +1095,10 @@ body:not(.home-page):not(.info-page):not(:has(.portrait-wrap)) main :is(
   width:50%!important;
   max-width:none!important;
 }
+
+/* SITE INTRO META TWO — keep all metadata in a single text column sitewide. */
+.site-intro-meta-two dl:last-child dd{
+  columns:1!important;
+  column-count:1!important;
+  column-width:auto!important;
+}
