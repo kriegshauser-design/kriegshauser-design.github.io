@@ -1153,3 +1153,16 @@ body:not(.home-page):not(.info-page):not(:has(.portrait-wrap)) main .page-sectio
   opacity:1;
   visibility:visible;
 }
+
+/* NAVIGATION HOVER FIX — keep the submenu connected to its trigger. */
+.nav .dd>.panel{
+  top:100%!important;
+  transform:none!important;
+  transition:none!important;
+  animation:none!important;
+}
+.nav .dd:hover>.panel,
+.nav .dd.open>.panel{
+  opacity:1!important;
+  visibility:visible!important;
+}
