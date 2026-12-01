@@ -1128,3 +1128,28 @@ body:not(.home-page):not(.info-page):not(:has(.portrait-wrap)) main :is(
 body:not(.home-page):not(.info-page):not(:has(.portrait-wrap)) main .page-section:has(> .page-copy) {
   margin-block:0!important;
 }
+
+/* GLOBAL NAVIGATION — remove dropdown indicators and motion without changing toggle behavior. */
+.nav .dd>button::after{
+  display:none!important;
+  content:none!important;
+}
+.nav .dd>button{
+  transition:none!important;
+}
+.nav .dd>.panel,
+.nav .dd.open>.panel,
+.nav .dd:hover>.panel{
+  transform:none!important;
+  transition:none!important;
+  animation:none!important;
+}
+.nav .dd>.panel{
+  opacity:0;
+  visibility:hidden;
+}
+.nav .dd.open>.panel,
+.nav .dd:hover>.panel{
+  opacity:1;
+  visibility:visible;
+}
