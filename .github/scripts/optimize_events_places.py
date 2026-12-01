@@ -11,7 +11,7 @@ MAX_WIDTH = 1600
 QUALITY = 82
 
 html = PAGE.read_text(encoding="utf-8")
-pattern = re.compile(r'(<img\\b[^>]*?\\bsrc=")([^"]+)(")')
+pattern = re.compile(r'(<img\b[^>]*?\bsrc=")([^"]+)(")')
 converted = []
 before_total = 0
 after_total = 0
