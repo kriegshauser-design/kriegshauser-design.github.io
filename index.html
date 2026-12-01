@@ -228,13 +228,9 @@ footer .fine{grid-column:1/-1;margin-top:calc(var(--pad)*3);color:var(--mute);di
 /* Review homepage: maintain exactly 172px between hero copy and first project. */
 .review-home .review-hero{height:auto;padding-bottom:172px}
 
-/* Capsule Projects preview: five images across on desktop. */
-/* Show only the first five Capsule Projects images on the homepage preview. */
-.home-page #project-capsule .gallery>.item:nth-child(n+6){display:none!important}
-
-.home-page #project-capsule .gallery{grid-template-columns:repeat(5,minmax(0,1fr))!important;column-gap:20px!important;row-gap:24px!important}
-@media(max-width:1024px){.home-page #project-capsule .gallery{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
-@media(max-width:700px){.home-page #project-capsule .gallery{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+/* Capsule Projects preview: four selected images across on desktop. */
+.home-page #project-capsule .gallery{grid-template-columns:repeat(4,minmax(0,1fr))!important;column-gap:20px!important;row-gap:24px!important}
+@media(max-width:1024px){.home-page #project-capsule .gallery{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:480px){.home-page #project-capsule .gallery{grid-template-columns:1fr!important}}
 
 /* Align homepage project category descriptions to the page's right content margin. */
@@ -470,22 +466,11 @@ body.home-page div{
     </div>
     <div class="gallery">
       <figure class="item"><a href="capsule-projects.html"><div class="media"><img src="images/buffalo-mascot1.jpg" alt="Buffalo mascot illustration" loading="lazy" decoding="async"></div></a><figcaption><span>CAP_01</span></figcaption></figure>
-      <figure class="item"><a href="capsule-projects.html"><div class="media"><img src="images/er2.jpg" alt="Independent visual study" loading="lazy" decoding="async"></div></a><figcaption><span>CAP_02</span></figcaption></figure>
-      <figure class="item"><a href="capsule-projects.html"><div class="media"><img src="images/insta-icons-smh-08.jpg" alt="Icon and graphic design study" loading="lazy" decoding="async"></div></a><figcaption><span>CAP_03</span></figcaption></figure>
-      <figure class="item"><a href="capsule-projects.html"><div class="media"><img src="images/sangerrunde-home.jpeg" alt="Sangerrunde visual project" loading="lazy" decoding="async"></div></a><figcaption><span>CAP_04</span></figcaption></figure>
-      <figure class="item"><a href="capsule-projects.html"><div class="media"><img src="images/SECONDARY-LOGO.jpg" alt="Secondary logo exploration" loading="lazy" decoding="async"></div></a><figcaption><span>CAP_05</span></figcaption></figure>
-      <figure class="item"><a href="capsule-projects.html"><div class="media"><img src="hc-swaG.jpg" alt="Graphic design exploration" loading="lazy" decoding="async"></div></a><figcaption><span>CAP_06</span></figcaption></figure>
-      <figure class="item"><a href="capsule-projects.html"><div class="media"><img src="images/scholz150.jpeg" alt="Scholz 150 visual project" loading="lazy" decoding="async"></div></a><figcaption><span>CAP_07</span></figcaption></figure>
-      <figure class="item"><a href="capsule-projects.html"><div class="media"><img src="tailgatecomps3.png" alt="Tailgate concept composition" loading="lazy" decoding="async"></div></a><figcaption><span>CAP_08</span></figcaption></figure>
-      <figure class="item"><a href="capsule-projects.html"><div class="media"><img src="images/whip-01.png" alt="Whip visual study" loading="lazy" decoding="async"></div></a><figcaption><span>CAP_09</span></figcaption></figure>
-      <figure class="item"><a href="capsule-projects.html"><div class="media"><img src="images/12-21brand-proposals-03.png" alt="Brand proposal exploration" loading="lazy" decoding="async"></div></a><figcaption><span>CAP_10</span></figcaption></figure>
-      <figure class="item"><a href="capsule-projects.html"><div class="media"><img src="images/austober-artwork-01.png" alt="Austober artwork" loading="lazy" decoding="async"></div></a><figcaption><span>CAP_11</span></figcaption></figure>
-      <figure class="item"><a href="capsule-projects.html"><div class="media"><img src="images/hat-patch.jpg" alt="Hat patch design" loading="lazy" decoding="async"></div></a><figcaption><span>CAP_12</span></figcaption></figure>
-      <figure class="item"><a href="capsule-projects.html"><div class="media"><img src="images/insta-finals2.jpg" alt="Instagram graphic exploration" loading="lazy" decoding="async"></div></a><figcaption><span>CAP_13</span></figcaption></figure>
-      <figure class="item"><a href="capsule-projects.html"><div class="media"><img src="images/insta-finals3.jpg" alt="Instagram graphic exploration" loading="lazy" decoding="async"></div></a><figcaption><span>CAP_14</span></figcaption></figure>
-      <figure class="item"><a href="capsule-projects.html"><div class="media"><img src="images/TITLE3@2x.jpg" alt="Title graphic design" loading="lazy" decoding="async"></div></a><figcaption><span>CAP_15</span></figcaption></figure>
-      <figure class="item"><a href="capsule-projects.html"><div class="media"><img src="images/tomski-3.jpg" alt="Tomski visual project" loading="lazy" decoding="async"></div></a><figcaption><span>CAP_16</span></figcaption></figure>
-    </div>
+     <div class="gallery">
+      <figure class="item"><a href="capsule-projects.html"><div class="media"><img src="images/TITLE3@2x.jpg" alt="Title graphic design" loading="lazy" decoding="async"></div></a><figcaption><span>CAP_01</span></figcaption></figure>
+      <figure class="item"><a href="capsule-projects.html"><div class="media"><img src="images/austober-artwork-01.png" alt="Austober artwork" loading="lazy" decoding="async"></div></a><figcaption><span>CAP_02</span></figcaption></figure>
+      <figure class="item"><a href="capsule-projects.html"><div class="media"><img src="images/hat-patch.jpg" alt="Hat patch design" loading="lazy" decoding="async"></div></a><figcaption><span>CAP_03</span></figcaption></figure>
+      <figure class="item"><a href="capsule-projects.html"><div class="media"><img src="images/insta-finals2.jpg" alt="Instagram graphic exploration" loading="lazy" decoding="async"></div></a><figcaption><span>CAP_04</span></figcaption></figure>    </div>
   </article>
 </main>
 
