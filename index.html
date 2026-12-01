@@ -16,7 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Questrial&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#ffffff; --ink:#1c1e1e; --mute:rgba(28,30,30,.55); --line:rgba(28,30,30,.16);
+  --bg:#f9f6ee; --ink:#1c1e1e; --mute:rgba(28,30,30,.55); --line:rgba(28,30,30,.16);
   --pad:clamp(16px,2.2vw,32px);
   --ease:cubic-bezier(.16,.84,.24,1);
   color-scheme:light;
@@ -40,12 +40,9 @@ a:focus-visible,button:focus-visible{outline:1px solid var(--ink);outline-offset
 .nav{display:flex;gap:clamp(16px,3vw,48px);justify-content:flex-end;align-items:start}
 .dd{position:relative}
 .dd>button{display:inline-flex;align-items:center;gap:6px}
-.dd>button::after{content:"";width:5px;height:5px;border:solid currentColor;border-width:0 1px 1px 0;
-  transform:translateY(-2px) rotate(45deg);transition:transform .3s var(--ease)}
-.dd.open>button::after{transform:translateY(1px) rotate(-135deg)}
-.panel{position:absolute;right:0;top:calc(100% + 14px);min-width:240px;background:var(--bg);
-  border:1px solid var(--line);padding:8px 0;opacity:0;visibility:hidden;transform:translateY(-6px);
-  transition:opacity .25s var(--ease),transform .35s var(--ease),visibility 0s .25s}
+.dd>button::after{display:none;content:none}
+.dd.open>button::after{display:none}
+.panel{position:absolute;right:0;top:100%;min-width:240px;background:var(--bg);border:1px solid var(--line);padding:8px 0;opacity:0;visibility:hidden;transform:none;transition:none}
 .dd.open .panel{opacity:1;visibility:visible;transform:none;transition:opacity .25s var(--ease),transform .35s var(--ease),visibility 0s}
 .panel a{display:flex;justify-content:space-between;gap:24px;padding:8px 16px;white-space:nowrap}
 .panel{max-height:70svh;overflow:auto}
@@ -53,8 +50,7 @@ a:focus-visible,button:focus-visible{outline:1px solid var(--ink);outline-offset
 .panel a:hover{background:rgba(28,30,30,.05)}
 @media (hover:hover) and (min-width:701px){
   .dd:hover .panel{opacity:1;visibility:visible;transform:none;transition:opacity .25s var(--ease),transform .35s var(--ease),visibility 0s}
-  .dd:hover>button::after{transform:translateY(1px) rotate(-135deg)}
-}
+  }
 @media(max-width:700px){
   .nav{flex-wrap:wrap;gap:8px 18px}
   .dd{position:static}
