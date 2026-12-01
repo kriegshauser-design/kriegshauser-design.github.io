@@ -1090,10 +1090,15 @@ body:not(.home-page):not(.info-page):not(:has(.portrait-wrap)) main :is(
   }
 }
 
-/* SITE INTRO DESCRIPTION — globally reduce rendered width by half. */
+/* SITE INTRO DESCRIPTION — retain half-width on large desktop; fill its grid area on laptop and tablet. */
 .site-intro-description{
   width:50%!important;
   max-width:none!important;
+}
+@media(min-width:701px) and (max-width:1440px){
+  .site-intro-description{
+    width:100%!important;
+  }
 }
 
 /* SITE INTRO META TWO — keep all metadata in a single text column sitewide. */
