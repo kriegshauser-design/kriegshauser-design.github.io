@@ -1235,3 +1235,9 @@ body.info-page .statement p a{
 body.info-page .statement p a{
   font-size:16px!important;
 }
+
+/* FOOTER COPYRIGHT ROW — give the copy generous, balanced space between rules. */
+footer.site-footer .fine{
+  padding-top:20px!important;
+  padding-bottom:20px!important;
+}
