@@ -1212,3 +1212,7 @@ body.info-page .site-intro-description p{
     line-height:1.42!important;
   }
 }
+
+
+/* Hide the footer's Contact label sitewide while retaining the contact links. */
+.site-footer .contact-kicker{display:none!important}
