@@ -1217,3 +1217,21 @@ body.info-page .site-intro-description p{
 
 /* Hide the footer's Contact label sitewide while retaining the contact links. */
 .site-footer .contact-kicker{display:none!important}
+
+
+/* IBM Quantum Design Practice links — consistent hover affordance sitewide. */
+a[href*="ibm-quantum-design-practice.html"]:hover{
+  text-decoration:underline!important;
+  text-underline-offset:4px;
+  text-decoration-thickness:1px;
+}
+
+/* INFO PAGE — keep the statement copy and practice link the same color. */
+body.info-page .statement p,
+body.info-page .statement p span,
+body.info-page .statement p a{
+  color:var(--ink)!important;
+}
+body.info-page .statement p a{
+  font-size:16px!important;
+}
