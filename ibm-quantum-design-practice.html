@@ -35,10 +35,12 @@ footer{padding:calc(var(--pad)*3) var(--pad) var(--pad);border-top:1px solid var
     .case-intro h1{max-width:12ch}
     .case-title-image{width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
     .case-title-image img{display:block;width:100%;height:auto}
+    .case-grid-image{width:75%;margin:0 auto}
+    .case-grid-image img{display:block;width:100%;height:auto}
     .case-body.executive-summary{grid-template-columns:1fr}
     .case-intro .intro-copy{max-width:44ch}
     .case-section{padding:calc(var(--pad)*2.5) var(--pad);border-top:1px solid var(--line)}
-    .case-section .section-head{padding-bottom:calc(var(--pad)*1.4)}
+    .case-section .section-head{width:50%;max-width:68ch;margin:0 auto;padding-bottom:calc(var(--pad)*1.4)}
     .case-section .section-head h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:400}
     .case-section .section-head p{font-size:clamp(1.2rem,2.3vw,2.1rem);line-height:1.15;letter-spacing:-.025em;max-width:40ch;margin-top:12px}
     .case-body{display:grid;grid-template-columns:1fr 2fr;gap:var(--pad)}
@@ -54,7 +56,7 @@ footer{padding:calc(var(--pad)*3) var(--pad) var(--pad);border-top:1px solid var
     .snapshot-stat span{display:block;font-size:13px;color:var(--mute);margin-top:10px}
     .case-body{grid-template-columns:1fr;justify-items:center}
     .case-body .body-copy{width:50%;max-width:68ch;justify-self:center}
-    @media(max-width:700px){.case-intro{grid-template-columns:1fr;padding-top:calc(var(--pad)*2)}.case-intro .intro-copy{justify-self:start}.case-body{grid-template-columns:1fr;gap:22px}.case-body .body-copy{width:100%;max-width:68ch}.case-section{padding:calc(var(--pad)*2) var(--pad)}.snapshot-stats{grid-template-columns:1fr 1fr}.snapshot-stat{padding-right:12px}.snapshot-stat+ .snapshot-stat{padding-left:12px}}
+    @media(max-width:700px){.case-intro{grid-template-columns:1fr;padding-top:calc(var(--pad)*2)}.case-intro .intro-copy{justify-self:start}.case-body{grid-template-columns:1fr;gap:22px}.case-body .body-copy{width:100%;max-width:68ch}.case-section .section-head{width:100%;max-width:68ch}.case-section{padding:calc(var(--pad)*2) var(--pad)}.snapshot-stats{grid-template-columns:1fr 1fr}.snapshot-stat{padding-right:12px}.snapshot-stat+ .snapshot-stat{padding-left:12px}}
   </style>
   <link rel="stylesheet" href="site.css">
 </head>
@@ -104,10 +106,10 @@ footer{padding:calc(var(--pad)*3) var(--pad) var(--pad);border-top:1px solid var
     <div class="intro-copy"><p>As IBM Quantum’s first design manager, I built a multidisciplinary team and operating model to bring the emerging technology business unit to the level of IBM’s established design organizations.</p></div>
   </section>
 
-  <figure class="template-image case-title-image"><img src="/images/casestudytitle.jpg" alt="IBM Quantum Design Practice" loading="eager" fetchpriority="high" decoding="async"></figure>
+  <figure class="template-image case-title-image"><img src="/images/casestudytitle.png" alt="IBM Quantum Design Practice" loading="eager" fetchpriority="high" decoding="async"></figure>
 
   <section class="case-section">
-    <div class="section-head"><h3>Executive Snapshot</h3><p>Building the team, systems and shared standards to make design an enterprise capability.</p></div>
+    <div class="section-head"><h3>Executive Summary</h3><p>Building the team, systems and shared standards to make design an enterprise capability.</p></div>
     <div class="case-body executive-summary"><div class="body-copy">
       <p>As the IBM Quantum Design Practice Lead, I was charged with growing a team into an enterprise-ready design team. I began by working within a flexible framework that would allow the leadership team and me to take advantage of opportunities and resources as they became available. This allowed me to create a four-year plan for organizational growth, building an enterprise-level design practice across all design verticals and preparing the IBM Quantum Design team to match other IBM design teams in quality and competency.</p>
       <p>We grew from two designers to eleven designers and three producers. This rapid growth led to the first functional enterprise brand in the quantum space, winning internal awards for operational excellence and multiple external industry awards for design excellence across all design verticals.</p>
@@ -142,7 +144,7 @@ footer{padding:calc(var(--pad)*3) var(--pad) var(--pad);border-top:1px solid var
     </div></div>
   </section>
 
-  <figure class="template-image case-title-image"><img src="/images/IBM-Quantum_design_practice_grid.png" alt="IBM Quantum design practice work presented in a grid" loading="lazy" decoding="async"></figure>
+  <figure class="template-image case-grid-image"><img src="/images/IBM-Quantum_design_practice_grid.png" alt="IBM Quantum design practice work presented in a grid" loading="lazy" decoding="async"></figure>
 
   <section class="case-section">
     <div class="section-head"><h3>Tangible Impact &amp; Learnings</h3><p>Design became a business capability, not simply a service supporting product development.</p></div>
