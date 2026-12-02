@@ -1179,3 +1179,36 @@ body:not(.home-page):not(.info-page):not(:has(.portrait-wrap)) main .page-sectio
   text-underline-offset:4px;
   text-decoration-thickness:1px;
 }
+
+
+/* INFO PAGE — match the shared site-intro-description typography and responsive sizing. */
+body.info-page .site-intro-description{
+  grid-column:3/5!important;
+  width:50%!important;
+  max-width:58ch!important;
+  font-size:17px!important;
+  line-height:1.42!important;
+  margin:0!important;
+}
+body.info-page .site-intro-description p{
+  font-size:17px!important;
+  line-height:1.42!important;
+  margin:0!important;
+}
+@media(min-width:701px) and (max-width:1440px){
+  body.info-page .site-intro-description{width:100%!important}
+}
+@media(max-width:700px){
+  body.info-page .site-intro-description{
+    grid-column:1/-1!important;
+    width:100%!important;
+    max-width:none!important;
+    font-size:16px!important;
+    line-height:1.42!important;
+    margin-top:8px!important;
+  }
+  body.info-page .site-intro-description p{
+    font-size:16px!important;
+    line-height:1.42!important;
+  }
+}
