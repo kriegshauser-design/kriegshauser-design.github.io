@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="/images/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#faf6ed">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>IBM Quantum Design Practice — Michael Kriegshauser</title>
+  <meta name="description" content="A case study on building IBM Quantum's enterprise-ready multidisciplinary design practice.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Questrial&display=swap" rel="stylesheet">
+  <style>
+:root{--bg:#fcfaf7;--ink:#1c1e1e;--mute:var(--ink);--line:rgba(28,30,30,.16);--pad:clamp(16px,2.2vw,32px);--ease:cubic-bezier(.16,.84,.24,1);font-family:"Questrial",Helvetica,Arial,sans-serif;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}*{margin:0}html,body{background:var(--bg)}html{scroll-behavior:smooth;scroll-padding-top:90px}body{color:var(--ink);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button{background:none;border:0;color:inherit;cursor:pointer;font:inherit}a:focus-visible,button:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+.bar{position:fixed;top:0;left:0;right:0;z-index:20;background:var(--bg);display:grid;grid-template-columns:1fr auto;gap:16px;align-items:start;padding:calc(var(--pad) + env(safe-area-inset-top,0px)) var(--pad) 14px}.nav{display:flex;gap:clamp(16px,3vw,48px);justify-content:flex-end;align-items:start}.dd{position:relative}.dd>button{display:inline-flex;align-items:center;gap:6px}.dd>button::after{content:"";width:5px;height:5px;border:solid currentColor;border-width:0 1px 1px 0;transform:translateY(-2px) rotate(45deg);transition:transform .3s var(--ease)}.dd.open>button::after{transform:translateY(1px) rotate(-135deg)}.panel{position:absolute;right:0;top:calc(100% + 14px);min-width:240px;background:var(--bg);border:1px solid var(--line);padding:8px 0;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .25s var(--ease),transform .35s var(--ease),visibility 0s .25s;max-height:70svh;overflow:auto}.dd.open .panel{opacity:1;visibility:visible;transform:none}.panel a{display:flex;justify-content:space-between;gap:24px;padding:8px 16px;white-space:nowrap}.panel a span{color:var(--mute)}.panel a:hover{background:rgba(28,30,30,.05)}@media(hover:hover) and (min-width:1025px){.dd:hover .panel{opacity:1;visibility:visible;transform:none}.dd:hover>button::after{transform:translateY(1px) rotate(-135deg)}}
+.menu-toggle{display:none;align-items:center;justify-content:center;width:32px;height:24px;position:relative;z-index:31}.menu-toggle span,.menu-toggle::before,.menu-toggle::after{content:"";position:absolute;width:22px;height:1px;background:currentColor;transition:transform .3s var(--ease),opacity .2s var(--ease)}.menu-toggle::before{transform:translateY(-7px)}.menu-toggle::after{transform:translateY(7px)}.bar.menu-open .menu-toggle span{opacity:0}.bar.menu-open .menu-toggle::before{transform:rotate(45deg)}.bar.menu-open .menu-toggle::after{transform:rotate(-45deg)}
+main{padding-top:100px}.intro{padding:calc(var(--pad)*4) var(--pad) calc(var(--pad)*2);display:grid;grid-template-columns:1.2fr 1fr;gap:var(--pad);align-items:end}.eyebrow,.section-label{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}h1{font-size:clamp(2.6rem,7.2vw,7.5rem);line-height:.96;letter-spacing:-.065em;font-weight:400;max-width:11ch}.intro-copy{max-width:40ch;justify-self:end;padding-bottom:5px}.intro-copy p+p{margin-top:1em}.hero-meta{display:flex;gap:16px;flex-wrap:wrap;margin-top:28px;color:var(--mute);font-size:13px}.portrait-wrap{padding:0;width:100%;overflow:hidden}.portrait{width:100%;height:clamp(260px,48vw,620px);min-height:0;background:#e7e1d8;position:relative;overflow:hidden;display:block}.portrait img,.portrait video,.portrait iframe{width:100%;height:100%;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border:0}.portrait img,.portrait video{object-fit:cover}.portrait video{display:block;background:#e7e1d8}.portrait iframe{display:block;background:#e7e1d8;width:100%;height:100%;min-width:177.78vh;min-height:56.25vw;transform:translate(-50%,-50%);pointer-events:none}@media(max-aspect-ratio:16/9){.portrait iframe{width:177.78vh;height:100%;min-width:100%;min-height:0}}.portrait-caption{display:flex;justify-content:space-between;padding:10px 0 0;color:var(--mute);font-size:12px}
+.statement{padding:calc(var(--pad)*4) var(--pad);display:block;border-bottom:1px solid var(--line)}.statement h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);font-weight:400}.statement p{font-size:clamp(1.5rem,3.3vw,3.3rem);line-height:1.12;letter-spacing:-.035em;max-width:27ch}.statement p span{color:var(--mute)}
+.section{padding:calc(var(--pad)*3) var(--pad)}.section-head{display:block;padding-bottom:calc(var(--pad)*1.5)}.section-head h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);font-weight:400}.section-head p{font-size:clamp(1.2rem,2.3vw,2.1rem);line-height:1.15;letter-spacing:-.025em;max-width:34ch}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.metric{padding:24px var(--pad) 26px 0;border-right:1px solid var(--line)}.metric:not(:first-child){padding-left:var(--pad)}.metric:last-child{border-right:0}.metric strong{display:block;font-size:clamp(2rem,5vw,4.6rem);font-weight:400;line-height:1;letter-spacing:-.06em}.metric span{display:block;color:var(--mute);font-size:13px;margin-top:12px;max-width:18ch}
+.experience{border-top:1px solid var(--line)}.job{display:grid;grid-template-columns:1fr 2fr;gap:var(--pad);padding:26px 0;border-bottom:1px solid var(--line)}.job-side{display:flex;flex-direction:column;gap:6px;color:var(--mute);font-size:13px}.job-side strong{font-size:18px;font-weight:400;color:var(--ink)}.job-main h3{font-size:clamp(1.35rem,2.4vw,2.2rem);letter-spacing:-.03em;font-weight:400;line-height:1.1}.job-main .role{color:var(--mute);margin:5px 0 14px}.job-main p{max-width:60ch}.job-main ul{padding:0 0 0 16px;margin-top:10px;max-width:62ch}.job-main li{padding:3px 0}.job.open .job-main ul{display:block}.job-main ul{display:block}
+.disciplines{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}.discipline{background:var(--bg);padding:24px;min-height:160px;display:flex;flex-direction:column;justify-content:space-between}.discipline .num{color:var(--mute);font-size:12px}.discipline h3{font-size:clamp(1.4rem,2.4vw,2.2rem);font-weight:400;letter-spacing:-.04em}.discipline p{color:var(--mute);font-size:13px;max-width:27ch;margin-top:14px}
+.awards{border-top:1px solid var(--line)}.award{display:grid;grid-template-columns:1fr 2fr 1fr;gap:var(--pad);padding:15px 0;border-bottom:1px solid var(--line);align-items:baseline}.award .year,.award .org{color:var(--mute);font-size:13px}.award .name{font-size:17px}.contact{padding:calc(var(--pad)*4) var(--pad);background:var(--ink);color:var(--bg);display:block}.contact h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:rgba(252,250,247,.55);font-weight:400}.contact .big{font-size:clamp(2.4rem,7vw,7rem);line-height:.98;letter-spacing:-.06em;max-width:12ch}.contact .links{display:flex;gap:22px;flex-wrap:wrap;margin-top:30px;color:rgba(252,250,247,.75)}.contact a{border-bottom:1px solid rgba(252,250,247,.35);padding-bottom:3px}.contact a:hover{color:white;border-color:white}
+footer{padding:calc(var(--pad)*3) var(--pad) var(--pad);border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr 2fr;gap:16px;color:var(--mute);font-size:12px}.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .9s var(--ease)}.reveal.in{opacity:1;transform:none}.stagger>*{transition-delay:var(--delay,0ms)}
+@media(max-width:1024px){.bar{grid-template-columns:1fr auto;align-items:start}.menu-toggle{display:inline-flex}.nav{display:none;position:fixed;inset:0;z-index:30;background:var(--bg);padding:calc(var(--pad)*4 + env(safe-area-inset-top,0px)) var(--pad) var(--pad);overflow:auto;flex-direction:column;gap:0;justify-content:flex-start;align-items:stretch}.bar.menu-open .nav{display:flex}.nav>.dd,.nav>a{border-top:1px solid var(--line);padding:16px 0}.nav>.dd>button{width:100%;justify-content:space-between;font-size:clamp(1.5rem,4vw,2.5rem)}.nav>a{font-size:clamp(1.5rem,4vw,2.5rem)}.panel{position:static;display:none;min-width:0;max-height:none;border:0;padding:8px 0 0;opacity:1;visibility:visible;transform:none;overflow:visible;transition:none}.dd.open .panel{display:block}.panel a{padding:9px 0;font-size:15px;white-space:normal}}
+@media(max-width:700px){main{padding-top:85px}.intro,.statement,.section-head,.job,.contact{grid-template-columns:1fr}.intro{padding-top:calc(var(--pad)*2)}.intro-copy{justify-self:start}.metrics{grid-template-columns:1fr 1fr}.metric:nth-child(2){border-right:0}.metric:nth-child(3){border-top:1px solid var(--line)}.metric:nth-child(4){border-top:1px solid var(--line)}.metric:nth-child(3){padding-left:0}.disciplines{grid-template-columns:1fr 1fr}.discipline{min-height:135px;padding:16px}.award{grid-template-columns:56px 1fr}.award .org{grid-column:2}.portrait{min-height:360px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{animation:none!important;transition:none!important}}
+
+    .case-intro{padding:calc(var(--pad)*4) var(--pad) calc(var(--pad)*2);display:grid;grid-template-columns:1.2fr 1fr;gap:var(--pad);align-items:end}
+    .case-intro h1{max-width:12ch}
+    .case-intro .intro-copy{max-width:44ch}
+    .case-section{padding:calc(var(--pad)*2.5) var(--pad);border-top:1px solid var(--line)}
+    .case-section .section-head{padding-bottom:calc(var(--pad)*1.4)}
+    .case-section .section-head h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:400}
+    .case-section .section-head p{font-size:clamp(1.2rem,2.3vw,2.1rem);line-height:1.15;letter-spacing:-.025em;max-width:40ch;margin-top:12px}
+    .case-body{display:grid;grid-template-columns:1fr 2fr;gap:var(--pad)}
+    .case-body .side-label{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+    .case-body .body-copy{max-width:68ch}
+    .body-copy p+p{margin-top:1em}
+    .body-copy h3{font-size:clamp(1.35rem,2.4vw,2.2rem);letter-spacing:-.03em;line-height:1.1;margin:2em 0 .65em}
+    .body-copy h3:first-child{margin-top:0}
+    .snapshot-stats{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:38px}
+    .snapshot-stat{padding:22px var(--pad) 24px 0}
+    .snapshot-stat+ .snapshot-stat{padding-left:var(--pad);border-left:1px solid var(--line)}
+    .snapshot-stat strong{display:block;font-size:clamp(2.4rem,5vw,4.8rem);font-weight:400;line-height:1;letter-spacing:-.06em}
+    .snapshot-stat span{display:block;font-size:13px;color:var(--mute);margin-top:10px}
+    @media(max-width:700px){.case-intro{grid-template-columns:1fr;padding-top:calc(var(--pad)*2)}.case-intro .intro-copy{justify-self:start}.case-body{grid-template-columns:1fr;gap:22px}.case-section{padding:calc(var(--pad)*2) var(--pad)}.snapshot-stats{grid-template-columns:1fr 1fr}.snapshot-stat{padding-right:12px}.snapshot-stat+ .snapshot-stat{padding-left:12px}}
+  </style>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="bar">
+  <a href="index.html">Michael Kriegshauser</a>
+  <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span></button>  <nav class="nav" aria-label="Main">
+    <div class="dd">
+      <button aria-expanded="false" aria-haspopup="true">Brand/Campaign</button>
+      <div class="panel">
+        <a href="quantum-brand-evolution.html">Quantum Brand Evolution </a>
+        <a href="ibm-quantum-summit.html">Quantum Summit </a>
+        <a href="hbcu-quantum-center-at-howard-university.html">HBCU Quantum Center </a>
+        <a href="ibm-quantum-visual-identity.html">Quantum Visual Identity </a>
+        <a href="ibm-systems-design-summit.html">Design Summit </a>
+        <a href="ibm-quantum-system-two.html">Quantum System Two </a>
+      </div>
+    </div>
+    <div class="dd">
+      <button aria-expanded="false" aria-haspopup="true">Digital/Product</button>
+      <div class="panel">
+        <a href="oraclecom-redwood-design-system.html">Oracle.com Redwood Design System</a>
+        <a href="oraclecom-redwood-design-system-trial.html">Oracle.com</a>
+        <a href="dell-accessories-store.html">Dell Accessories Store</a>
+        
+        <a href="windows-dell-shop-app.html">Windows Dell Shop App</a>
+        <a href="dell-channel-sales-app.html">Dell Channel Sales App</a>
+      </div>
+    </div>
+    <div class="dd">
+      <button aria-expanded="false" aria-haspopup="true">Experiential/Direction</button>
+      <div class="panel">
+<a href="dell-universal-screen-fill.html">Dell Wallpaper Art Direction</a>
+        <a href="Events-Places.html">Places and Events</a>
+        <a href="video-creative-direction.html">Video</a>
+        <a href="ibm-quantum-hardware-creative-direction.html">Quantum Hardware </a>
+        <a href="ibm-quantum-system-one-at-cleveland-clinic.html">Quantum System One </a>
+        <a href="capsule-projects.html">Capsule Projects</a>
+      </div>
+    </div>
+    <a href="Info.html">Info</a>
+  </nav>
+</header>
+<main id="top">
+  <section class="case-intro">
+    <div><div class="eyebrow">Case Study · IBM Quantum</div><h1>Building an enterprise-ready design practice.</h1></div>
+    <div class="intro-copy"><p>As IBM Quantum’s first design manager, I built a multidisciplinary team and operating model to bring the emerging technology business unit to the level of IBM’s established design organizations.</p><div class="hero-meta"><span>2019–2025</span><span>Design Practice Lead</span><span>Organization · Brand · Product · Experience</span></div></div>
+  </section>
+
+  <section class="case-section">
+    <div class="section-head"><h2>Executive Snapshot</h2><p>Building the team, systems and shared standards to make design an enterprise capability.</p></div>
+    <div class="case-body"><div class="side-label">The mandate</div><div class="body-copy">
+      <p>As the IBM Quantum Design Practice Lead, I was charged with growing a team into an enterprise-ready design team. I began by working within a flexible framework that would allow the leadership team and me to take advantage of opportunities and resources as they became available. This allowed me to create a four-year plan for organizational growth, building an enterprise-level design practice across all design verticals and preparing the IBM Quantum Design team to match other IBM design teams in quality and competency.</p>
+      <p>We grew from two designers to eleven designers and three producers. This rapid growth led to the first functional enterprise brand in the quantum space, winning internal awards for operational excellence and multiple external industry awards for design excellence across all design verticals.</p>
+      <div class="snapshot-stats"><div class="snapshot-stat"><strong>2 → 11</strong><span>Designers grown across four years</span></div><div class="snapshot-stat"><strong>3</strong><span>Producers added to support the practice</span></div></div>
+    </div></div>
+  </section>
+
+  <section class="case-section">
+    <div class="section-head"><h2>Context &amp; The Challenge</h2></div>
+    <div class="case-body"><div class="side-label">The starting point</div><div class="body-copy">
+      <p>As the first design manager hired for IBM’s internal startup, IBM Quantum, I was tasked with preparing the design team to scale and meet the standards of other IBM design organizations, with only incremental support in headcount and financial resources.</p>
+    </div></div>
+  </section>
+
+  <section class="case-section">
+    <div class="section-head"><h2>Strategy &amp; Execution</h2><p>A four-year growth plan built around proving value, broadening capability and connecting design disciplines.</p></div>
+    <div class="case-body"><div class="side-label">Org &amp; Hiring</div><div class="body-copy">
+      <p>Working with my leadership, we aligned around my plan, where current headcount would take on targeted, specific additional design competencies to prove ability and value, which would then allow for additional headcount the following year.</p>
+      <p>This cycle allowed us to achieve year-over-year growth in design competencies, grow designers from “I”-shaped to “T”-shaped, and build a vertically integrated design practice. We started with a foundation of design governance, with product, brand, marketing, and industrial design teams all sharing user research, market shifts, evolving business priorities, and new design patterns and elements almost simultaneously.</p>
+      <p>This constant realignment allowed us to evaluate not only internal needs but also opportunities to engage designers and design teams across IBM who were underutilized. They could help fill gaps, prove value, and increase headcount faster than planned.</p>
+
+      <h3>Ops &amp; Ways of Working</h3>
+      <p>The end goal was to create a highly responsive and well-trained design team that would be able to create new assets and share resources rapidly, more like an agency team than the highly siloed, specialized, and costly teams spread out across the rest of IBM.</p>
+      <p>Quarterly evaluations of pipeline work, resources, business needs, and pivots helped keep new project intake aligned with business outcomes and new headcount requests.</p>
+      <p>This “agile” way of building a vertically integrated design team coincidentally created a structure ideal for our dynamic growth, and for quickly adopting AI-based design into our workflow with little disruption.</p>
+
+      <h3>Culture &amp; Growth</h3>
+      <p>This cycle allowed us to achieve year-over-year growth in design competencies and help designers move from “I”-shaped to “T”-shaped. I believe the key to organizational success, and the heart of our growth, was establishing a strong design governance body: a designer-led open forum where designers and business stakeholders came together to understand the business needs of individual assets and evaluate design quality.</p>
+      <p>This allowed designers to establish their voice as creative directors and experiment with designing within other competencies. At the same time, a “support business outcomes first” mindset made stakeholders willing to include us in many other seemingly non-design discussions.</p>
+      <p>Design Governance also let me gauge designers' skill sets, giving me insight to drive design directions based on the team’s skills. This allowed world-class design to be coached from known skills instead of shooting for world-class designs that were beyond what could be executed.</p>
+      <p>Growth was encouraged by creating a safe environment to take risks. Clean, well-written briefs; design critiques based on business needs and outcomes over early design execution; and stakeholder inclusion in critiques allowed designers to grow ideas into fully fleshed-out designs while building the ability to take risks and incorporate feedback at speed.</p>
+    </div></div>
+  </section>
+
+  <section class="case-section">
+    <div class="section-head"><h2>Tangible Impact &amp; Learnings</h2><p>Design became a business capability, not simply a service supporting product development.</p></div>
+    <div class="case-body"><div class="side-label">Outcomes &amp; reflection</div><div class="body-copy">
+      <p>The outcomes included year-over-year growth in design competencies, the development of “T”-shaped designers, a vertically integrated design practice, faster access to additional IBM design resources, and a team structure that could adopt AI-based design with little disruption.</p>
+      <p>As we grew from two to eleven designers, healthy design governance created open communication channels and continual alignment through ever-growing design cycles, reducing project churn and creating a cohesive visual identity across a growing set of customer touchpoints. This small but powerful framework helped us become one of the healthiest enterprise quantum brands, as Gartner noted in 2024.</p>
+      <p>Our award-winning industrial design team turned quantum computer designs, once intended as one-off showpieces, into appealing, desirable devices sold to governments and large companies—a net-new revenue stream for the company.</p>
+      <p>Early focus on product design took the design practice down a path that led to many design needs being neglected. We realized that designing the product was less a business need and more a lack of understanding, on the part of the largely researcher-based leadership team, of what to do with a design team. The pivot to a four-year plan to build design readiness for an enterprise design offering gave leadership a clearer understanding of our day-to-day activities and the goals we were working toward.</p>
+      <p>This, combined with the finding that our emerging technology had to educate new customers as well as be useful, led us to understand that every new screw, device, scientific paper, and communication needed a design element. We knew our business unit would use these to educate governments, leaders, and CEOs around the globe on the benefits of quantum computing.</p>
+      <p>This philosophy, paired with continual award-winning design, led to very unexpected opportunities, like the industrial design of new computers and the architectural design of the world’s first quantum computing data center.</p>
+    </div></div>
+  </section>
+</main>
+<footer id="contact" class="site-footer">
+  <div class="contact-kicker">Contact</div>
+  <div class="contact-links">
+    <a class="contact-link" href="tel:+15129230607">+1 512 923 0607</a>
+    <a class="contact-link" href="mailto:heykriegs@gmail.com">HEYKRIEGS@GMAIL.COM</a>
+    <a class="contact-link" href="https://www.instagram.com/heykriegs/">Instagram</a>
+    <a class="contact-link" href="https://www.linkedin.com/in/heykriegs">LinkedIn</a>
+  </div>
+  <div class="fine"><span>&copy; 2026 Michael Kriegshauser</span><a href="#top">Back to Top ↑</a></div>
+</footer>
+<script>
+document.documentElement.classList.add('js');
+(function(){var dds=[].slice.call(document.querySelectorAll('.dd'));function closeAll(except){dds.forEach(function(d){if(d!==except){d.classList.remove('open');d.querySelector('button').setAttribute('aria-expanded','false')}})}dds.forEach(function(d){var b=d.querySelector('button');b.addEventListener('click',function(e){e.stopPropagation();closeAll(d);var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o)});d.querySelectorAll('.panel a').forEach(function(a){a.addEventListener('click',function(){closeAll()})})});document.addEventListener('click',function(){closeAll()});document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll()})})();
+(function(){var bar=document.querySelector('.bar'),nav=bar&&bar.querySelector('.nav'),toggle=bar&&bar.querySelector('.menu-toggle');if(!bar||!nav||!toggle)return;function closeMenu(){bar.classList.remove('menu-open');toggle.setAttribute('aria-expanded','false');document.body.style.overflow=''}toggle.addEventListener('click',function(e){e.stopPropagation();var open=bar.classList.toggle('menu-open');toggle.setAttribute('aria-expanded',open?'true':'false');document.body.style.overflow=open?'hidden':''});nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeMenu)});document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu()});window.addEventListener('resize',function(){if(window.innerWidth>1024)closeMenu()})})();
+
+</script>
+</body>
+</html>
