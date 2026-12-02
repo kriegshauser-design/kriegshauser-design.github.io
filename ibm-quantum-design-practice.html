@@ -52,7 +52,9 @@ footer{padding:calc(var(--pad)*3) var(--pad) var(--pad);border-top:1px solid var
     .snapshot-stat+ .snapshot-stat{padding-left:var(--pad);border-left:1px solid var(--line)}
     .snapshot-stat strong{display:block;font-size:clamp(2.4rem,5vw,4.8rem);font-weight:400;line-height:1;letter-spacing:-.06em}
     .snapshot-stat span{display:block;font-size:13px;color:var(--mute);margin-top:10px}
-    @media(max-width:700px){.case-intro{grid-template-columns:1fr;padding-top:calc(var(--pad)*2)}.case-intro .intro-copy{justify-self:start}.case-body{grid-template-columns:1fr;gap:22px}.case-section{padding:calc(var(--pad)*2) var(--pad)}.snapshot-stats{grid-template-columns:1fr 1fr}.snapshot-stat{padding-right:12px}.snapshot-stat+ .snapshot-stat{padding-left:12px}}
+    .case-body{grid-template-columns:1fr;justify-items:center}
+    .case-body .body-copy{width:50%;max-width:68ch;justify-self:center}
+    @media(max-width:700px){.case-intro{grid-template-columns:1fr;padding-top:calc(var(--pad)*2)}.case-intro .intro-copy{justify-self:start}.case-body{grid-template-columns:1fr;gap:22px}.case-body .body-copy{width:100%;max-width:68ch}.case-section{padding:calc(var(--pad)*2) var(--pad)}.snapshot-stats{grid-template-columns:1fr 1fr}.snapshot-stat{padding-right:12px}.snapshot-stat+ .snapshot-stat{padding-left:12px}}
   </style>
   <link rel="stylesheet" href="site.css">
 </head>
