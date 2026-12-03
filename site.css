@@ -1233,7 +1233,7 @@ body.info-page .statement p a{
   color:var(--ink)!important;
 }
 body.info-page .statement p a{
-  font-size:16px!important;
+  font-size:16pt!important;
 }
 
 /* FOOTER COPYRIGHT ROW — give the copy generous, balanced space between rules. */
