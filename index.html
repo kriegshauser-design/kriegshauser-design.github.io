@@ -274,35 +274,24 @@ html.js .gallery>.item.done{will-change:auto}
   padding:160px var(--pad);
 }
 .practiced-definition-inner{
-  width:min(100%,960px);
-  margin-left:auto;
-  display:grid;
-  grid-template-columns:52px minmax(0,1fr);
-  align-items:start;
-  column-gap:40px;
-}
-.practiced-definition-inner p{
+  width:100%;
   margin:0;
-  font-family:"Questrial",Helvetica,Arial,sans-serif;
-  font-size:40px;
-  line-height:1.28;
-  font-weight:400;
-  letter-spacing:-.025em;
+  display:flex;
+  justify-content:center;
+  align-items:center;
 }
-.practiced-definition-mark{
+.practiced-definition-animation{
   display:block;
-  width:48px;
-  height:70px;
-  margin-top:5px;
-  background:#e33627;
-  clip-path:polygon(27% 0,100% 0,39% 50%,100% 100%,27% 100%,0 50%);
+  width:50%;
+  height:auto;
+  margin:0 auto;
+}
+@media(max-width:768px){
+  .practiced-definition-animation{width:100%}
 }
 .site-footer{border-top:0!important}
 @media(max-width:700px){
   .practiced-definition{padding:96px 20px}
-  .practiced-definition-inner{grid-template-columns:28px minmax(0,1fr);column-gap:18px}
-  .practiced-definition-inner p{font-size:clamp(22px,5.2vw,32px);line-height:1.25}
-  .practiced-definition-mark{width:26px;height:40px;margin-top:3px}
 }
 
 /* Alternate homepage concept for review — isolated from the live homepage. */
@@ -519,10 +508,12 @@ body.home-page div{
   </article>
 </main>
 
-<section class="practiced-definition" aria-label="Definition of practiced">
+<section class="practiced-definition" aria-label="Practiced animation">
   <div class="practiced-definition-inner">
-    <span class="practiced-definition-mark" aria-hidden="true"></span>
-    <p>Experienced, skilled, proficient, or expert at something as a result of doing it many times. It can also describe a skill or habit that has been learned, acquired, or perfected through repetition.</p>
+    <picture>
+      <source media="(max-width:700px)" srcset="images/practiced-hero-mobile.svg" width="1500" height="388">
+      <img class="practiced-definition-animation" src="images/practiced-hero.svg" width="1500" height="244" alt="PRACTICED">
+    </picture>
   </div>
 </section>
 
