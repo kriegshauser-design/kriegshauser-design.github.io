@@ -367,8 +367,8 @@ body.home-page div{
 @media(max-width:768px){.practiced-hero{width:100%}}
 @media(max-width:700px){.practiced-hero{aspect-ratio:auto}}
 
-/* Review hero: keep the intro beside PRACTICED, in the rightmost quarter. */
-.review-home .review-hero{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);align-items:center;column-gap:24px}
+/* Review hero: give PRACTICED exactly half of the hero's content width. */
+.review-home .review-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;column-gap:24px}
 .review-home .practiced-hero{width:100%;}
 .review-home .review-hero p{width:100%;max-width:none;margin:0;font-size:14px;line-height:1.32}
 @media(max-width:768px){
