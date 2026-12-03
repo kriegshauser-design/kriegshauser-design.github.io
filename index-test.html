@@ -370,7 +370,7 @@ body.home-page div{
 /* Review hero: give PRACTICED exactly half of the hero's content width. */
 .review-home .review-hero{display:grid;grid-template-columns:50% 25% 25%;align-items:center;column-gap:0}
 .review-home .practiced-hero{width:100%;}
-.review-home .review-hero p{width:100%;max-width:none;margin:0;font-size:14px;line-height:1.32}
+.review-home .review-hero p{grid-column:3; width:100%;max-width:none;margin:0;font-size:14px;line-height:1.32}
 @media(max-width:768px){
  .review-home .review-hero{display:block}
  .review-home .practiced-hero{width:100%}
