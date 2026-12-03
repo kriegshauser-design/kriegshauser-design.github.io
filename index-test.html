@@ -376,6 +376,10 @@ body.home-page div{
  .review-home .practiced-hero{width:100%}
  .review-home .review-hero p{width:100%;margin-top:14px;font-size:14px;max-width:34ch}
 }
+
+/* Keep the hero's existing height while vertically centering its content. */
+.review-home .review-hero{padding-top:0;padding-bottom:0;align-items:center}
+@media(max-width:768px){.review-home .review-hero{display:flex;flex-direction:column;justify-content:center;padding-top:0;padding-bottom:0}}
 </style>
 </head>
 <body class="home-page review-home">
