@@ -338,11 +338,29 @@ html.js .gallery>.item.done{will-change:auto}
  .review-home .review-hero p{width:100%}
 }
 @media(max-width:700px){
- .review-home .review-hero{height:540px;min-height:540px;padding-top:150px}
+ .review-home .review-hero{
+   height:540px;min-height:540px;
+   padding:150px 20px 20px;
+   display:flex;flex-direction:column;
+   justify-content:space-between;align-items:flex-start;
+ }
+ .review-home .practiced-hero{width:100%;margin:0}
  .review-home .review-headline h1{font-size:clamp(38px,10.5vw,72px)}
  .review-home .review-headline img{width:clamp(12px,3vw,18px);margin-top:0;align-self:flex-start}
- .review-home .review-hero p{width:100%;font-size:18px;line-height:1.35;max-width:34ch}
- .review-home .project .head{grid-template-columns:1fr;gap:4px}
+ .review-home .review-hero p{
+   width:100%;max-width:34ch;
+   margin:0;font-size:13.5px;line-height:1.35;
+   align-self:flex-start;
+ }
+ .review-home .project .head{
+   grid-template-columns:minmax(0,1fr) auto;
+   align-items:baseline;gap:8px;
+ }
+ .review-home .project .head h2{font-size:clamp(12px,3.5vw,16px);min-width:0}
+ .review-home .project .project-categories{
+   grid-column:2;justify-self:end;text-align:right;
+   white-space:nowrap;font-size:clamp(9px,2.5vw,12px);
+ }
  .review-home .project .gallery{grid-template-columns:1fr;gap:18px}
 }</style>
 <style>
