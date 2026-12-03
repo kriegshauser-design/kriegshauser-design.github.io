@@ -1234,6 +1234,7 @@ body.info-page .statement p a{
 }
 body.info-page .statement p a{
   font-size:16pt!important;
+  letter-spacing:normal!important;
 }
 
 /* FOOTER COPYRIGHT ROW — give the copy generous, balanced space between rules. */
