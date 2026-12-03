@@ -277,17 +277,22 @@ html.js .gallery>.item.done{will-change:auto}
   width:100%;
   margin:0;
   display:flex;
-  justify-content:center;
+  justify-content:flex-end;
   align-items:center;
+}
+.practiced-definition-inner picture{
+  display:block;
+  width:50%;
+  margin-left:auto;
 }
 .practiced-definition-animation{
   display:block;
-  width:50%;
+  width:100%;
   height:auto;
-  margin:0 auto;
+  margin:0;
 }
 @media(max-width:768px){
-  .practiced-definition-animation{width:100%}
+  .practiced-definition-inner picture{width:100%}
 }
 .site-footer{border-top:0!important}
 @media(max-width:700px){
