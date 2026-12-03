@@ -1226,11 +1226,11 @@ a[href*="ibm-quantum-design-practice.html"]:hover{
   text-decoration-thickness:1px;
 }
 
-/* INFO PAGE — keep the statement copy and practice link the same color. */
+/* INFO PAGE — keep all statement copy in the sitewide text color. */
 body.info-page .statement p,
 body.info-page .statement p span,
 body.info-page .statement p a{
-  color:var(--ink)!important;
+  color:#171717!important;
 }
 body.info-page .statement p a{
   font-size:16pt!important;
