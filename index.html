@@ -358,6 +358,29 @@ body.home-page div{
   background-color:#f9f6ee!important;
 }
 </style>
+<style>
+/* Animated PRACTICED headline: sized and placed to match the previous static one. */
+.practiced-hero{position:relative;width:50%;display:flow-root;aspect-ratio:1000/169.8}
+.practiced-hero h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.practiced-hero picture{display:block}
+.practiced-hero img{display:block;width:95.38%;max-width:none;height:auto;margin:-0.58% 0 0}
+@media(max-width:768px){.practiced-hero{width:100%}}
+@media(max-width:700px){.practiced-hero{aspect-ratio:auto}}
+
+/* Review hero: give PRACTICED exactly half of the hero's content width. */
+.review-home .review-hero{display:grid;grid-template-columns:50% 25% 25%;align-items:center;column-gap:0}
+.review-home .practiced-hero{width:100%;}
+.review-home .review-hero p{grid-column:3; width:100%;max-width:none;margin:0;font-size:14px;line-height:1.32;transform:translateY(20px)}
+@media(max-width:768px){
+ .review-home .review-hero{display:block}
+ .review-home .practiced-hero{width:100%}
+ .review-home .review-hero p{width:100%;margin-top:14px;font-size:14px;max-width:34ch;transform:none}
+}
+
+/* Keep the hero's existing height while vertically centering its content. */
+.review-home .review-hero{padding-top:0;padding-bottom:0;align-items:center}
+@media(max-width:768px){.review-home .review-hero{display:flex;flex-direction:column;justify-content:center;padding-top:0;padding-bottom:0}}
+</style>
 </head>
 <body class="home-page review-home">
 
@@ -404,7 +427,13 @@ body.home-page div{
 
 <main id="top">
 <section class="review-hero" aria-label="Portfolio introduction">
-<div class="review-headline"><h1>PRACTICED</h1><img src="images/kriegs.svg" alt="" aria-hidden="true"></div>
+<div class="practiced-hero">
+  <h1>PRACTICED</h1>
+  <picture>
+    <source media="(max-width:700px)" srcset="images/practiced-hero-mobile.svg" width="1500" height="388">
+    <img src="images/practiced-hero.svg" width="1500" height="244" alt="Experienced, Skilled, or Proficient, at a competency as a result of doing it many times—a skill or habit that has been perfected through repetition.">
+  </picture>
+</div>
 <p>Hi! I am Michael Kriegshauser, a practiced Creative Director and Designer. I help big design teams deliver like a startup and small design teams deliver at scale.</p>
 </section>
   <!-- EDIT: intro statement -->
