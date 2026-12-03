@@ -26,14 +26,21 @@
 }
 @media(max-width:420px){.capsule-gallery{grid-template-columns:1fr;gap:24px}}
 
-/* Capsule Projects only: align the intro description with the title in the final quarter. */
-.capsule-page .site-intro-description{
-  grid-column:4!important;
-  grid-row:1!important;
-  align-self:center!important;
-  width:100%!important;
-  max-width:none!important;
-  margin:0!important;
+/* Capsule Projects only: place the title in the first three columns and
+   center its description in the final quarter on the same row. */
+@media(min-width:701px){
+  .capsule-page .site-intro-title{
+    grid-column:1/4!important;
+    grid-row:1!important;
+  }
+  .capsule-page .site-intro-description{
+    grid-column:4!important;
+    grid-row:1!important;
+    align-self:center!important;
+    width:100%!important;
+    max-width:none!important;
+    margin:0!important;
+  }
 }
 </style>
 </head>
