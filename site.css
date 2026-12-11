@@ -1285,4 +1285,10 @@ footer.site-footer .fine{
     max-width:none!important;
     width:100%!important;
   }
+  body.info-page .site-intro-description,
+  body:not(.home-page):not(.info-page):not(:has(.portrait-wrap)) .site-intro-description{
+    grid-column:1/-1!important;
+    width:100%!important;
+    max-width:none!important;
+  }
 }
