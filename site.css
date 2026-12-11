@@ -1242,3 +1242,53 @@ footer.site-footer .fine{
   padding-top:20px!important;
   padding-bottom:20px!important;
 }
+
+
+/* MOBILE COPY WIDTH — paragraphs use the full available content width.
+   The page's existing horizontal padding/margins remain the source of the
+   responsive page edge; this removes narrower desktop text-column limits. */
+@media(max-width:700px){
+  body p{
+    width:100%!important;
+    max-width:none!important;
+  }
+  body :is(
+    .case-copy,
+    .template-copy,
+    .wallpaper-copy,
+    .page-copy,
+    .gallery-note,
+    .info-copy,
+    .digital-case-note,
+    .digital-case-intro,
+    .site-intro-description,
+    .selected-intro
+  ){
+    width:100%!important;
+    max-width:none!important;
+  }
+  body :is(
+    .case-copy,
+    .template-copy,
+    .wallpaper-copy,
+    .page-copy,
+    .gallery-note,
+    .info-copy,
+    .digital-case-note,
+    .digital-case-intro,
+    .site-intro-description
+  ){
+    grid-column:1/-1!important;
+  }
+  body .case-layout>.case-copy,
+  body .case-layout>.case-copy.outcomes{
+    max-width:none!important;
+    width:100%!important;
+  }
+  body.info-page .site-intro-description,
+  body:not(.home-page):not(.info-page):not(:has(.portrait-wrap)) .site-intro-description{
+    grid-column:1/-1!important;
+    width:100%!important;
+    max-width:none!important;
+  }
+}
