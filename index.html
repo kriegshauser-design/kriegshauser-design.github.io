@@ -3,6 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+/* Install the mobile menu interaction as soon as the document is parsed.
+   Delegation keeps it independent of the later page/gallery scripts. */
+(function(){
+  function getMenu(){
+    var bar=document.querySelector('.bar');
+    return bar ? {bar:bar,nav:bar.querySelector('.nav'),toggle:bar.querySelector('.menu-toggle')} : null;
+  }
+  function closeMenu(){
+    var menu=getMenu();
+    if(!menu||!menu.toggle)return;
+    menu.bar.classList.remove('menu-open');
+    menu.toggle.setAttribute('aria-expanded','false');
+    menu.toggle.setAttribute('aria-label','Open menu');
+    if(document.body)document.body.style.overflow='';
+  }
+  document.addEventListener('click',function(event){
+    var toggle=event.target.closest && event.target.closest('.menu-toggle');
+    if(toggle){
+      var menu=getMenu();
+      if(!menu||!menu.nav)return;
+      event.preventDefault();
+      var open=menu.bar.classList.toggle('menu-open');
+      toggle.setAttribute('aria-expanded',open?'true':'false');
+      toggle.setAttribute('aria-label',open?'Close menu':'Open menu');
+      if(document.body)document.body.style.overflow=open?'hidden':'';
+      return;
+    }
+    if(event.target.closest && event.target.closest('.bar .nav a'))closeMenu();
+  });
+  document.addEventListener('keydown',function(event){if(event.key==='Escape')closeMenu();});
+  window.addEventListener('resize',function(){if(window.innerWidth>1024)closeMenu();},{passive:true});
+})();
+</script>
+
 <link rel="icon" href="/images/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
@@ -103,7 +138,7 @@ footer .fine{grid-column:1/-1;margin-top:calc(var(--pad)*3);color:var(--mute);di
 }
 
 /* ---------- tablet / mobile menu ---------- */
-.menu-toggle{display:none;align-items:center;justify-content:center;width:32px;height:24px;position:relative;z-index:31}
+.menu-toggle{display:none;align-items:center;justify-content:center;width:32px;height:24px;position:relative;z-index:31;touch-action:manipulation}
 .menu-toggle span,.menu-toggle::before,.menu-toggle::after{content:"";position:absolute;width:22px;height:1px;background:currentColor;transition:transform .3s var(--ease),opacity .2s var(--ease)}
 .menu-toggle::before{transform:translateY(-7px)}
 .menu-toggle::after{transform:translateY(7px)}
@@ -113,7 +148,7 @@ footer .fine{grid-column:1/-1;margin-top:calc(var(--pad)*3);color:var(--mute);di
 @media(max-width:1024px){
   .bar{grid-template-columns:1fr auto;align-items:start}
   .menu-toggle{display:inline-flex}
-  .nav{display:none;position:fixed;inset:0;z-index:30;background:var(--bg);padding:calc(var(--pad)*4 + env(safe-area-inset-top,0px)) var(--pad) var(--pad);overflow:auto;flex-direction:column;gap:0;justify-content:flex-start;align-items:stretch}
+  .nav{display:none;position:fixed;inset:0;z-index:30;background:var(--bg);padding:calc(var(--pad)*4 + env(safe-area-inset-top,0px)) var(--pad) var(--pad);overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;flex-direction:column;gap:0;justify-content:flex-start;align-items:stretch}
   .bar.menu-open .nav{display:flex}
   .nav>.dd,.nav>a{border-top:1px solid var(--line);padding:16px 0}
   .nav>.dd>button{width:100%;justify-content:space-between;font-size:clamp(1.5rem,4vw,2.5rem)}
@@ -259,7 +294,7 @@ html.js .gallery>.item{
   will-change:opacity,transform;
 }
 html.js .gallery>.item.in{opacity:1;transform:none}
-html.js .gallery>.item.done{will-change:auto}
+html.js .gallery>.item.in{will-change:opacity,transform}\nhtml.js .gallery>.item.done{will-change:auto}
 @media (prefers-reduced-motion:reduce){
   html.js .gallery>.item{opacity:1;transform:none;transition:none}
 }
@@ -567,16 +602,7 @@ document.documentElement.classList.add('js');
 
 
 
-// Tablet/mobile hamburger menu
-(function(){
-  var bar=document.querySelector('.bar'), nav=bar&&bar.querySelector('.nav'), toggle=bar&&bar.querySelector('.menu-toggle');
-  if(!bar||!nav||!toggle)return;
-  function closeMenu(){bar.classList.remove('menu-open');toggle.setAttribute('aria-expanded','false');document.body.style.overflow='';}
-  toggle.addEventListener('click',function(e){e.stopPropagation();var open=bar.classList.toggle('menu-open');toggle.setAttribute('aria-expanded',open?'true':'false');document.body.style.overflow=open?'hidden':'';});
-  nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeMenu)});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu()});
-  window.addEventListener('resize',function(){if(window.innerWidth>1024)closeMenu()});
-})();
+// Mobile menu handling is initialized in the document head for immediate response.
 
 // Gallery images slide in on load / as they scroll into view
 (function(){
