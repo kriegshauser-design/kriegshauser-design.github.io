@@ -1440,3 +1440,16 @@ main>*{min-width:0}
 .case-gallery img,.gallery img,.video-gallery img,
 .digital-product-case .digital-case-gallery img,
 .template-case img{max-width:100%;height:auto}
+
+
+/* Homepage Capsule Projects: show four selected images across on desktop and tablet. */
+.home-page #project-capsule .gallery .item{grid-column:span 3}
+@media(min-width:701px) and (max-width:1024px){
+  .home-page #project-capsule .gallery .item{grid-column:span 2}
+}
+@media(max-width:700px){
+  .home-page #project-capsule .gallery .item{grid-column:span 2}
+}
+@media(max-width:480px){
+  .home-page #project-capsule .gallery .item{grid-column:1/-1}
+}
