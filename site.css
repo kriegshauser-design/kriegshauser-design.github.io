@@ -225,7 +225,7 @@ main::after{
   padding:clamp(28px,5vw,68px) var(--pad) clamp(55px,9vw,120px);
   align-items:start;
 }
-.home-page .gallery>.item{
+.home-page .gallery .item{
   display:block;
   width:100%;
   min-width:0;
@@ -1340,15 +1340,15 @@ main>*{min-width:0}
 .digital-product-case .digital-case-gallery{
   grid-template-columns:repeat(12,minmax(0,1fr));
 }
-.case-gallery>.item,.gallery>.item,.video-gallery>.video-item,
+.case-gallery .item,.gallery .item,.video-gallery .video-item,
 .digital-product-case .digital-case-image{grid-column:span 6}
-.case-gallery>.item.third,.gallery>.item.third{grid-column:span 4}
-.case-gallery>.item.full,.case-gallery>.item.full-width,
-.case-gallery>.item.wide,.gallery>.item.full,
-.gallery>.item.full-width,.gallery>.item.wide,
+.case-gallery .item.third,.gallery .item.third{grid-column:span 4}
+.case-gallery .item.full,.case-gallery .item.full-width,
+.case-gallery .item.wide,.gallery .item.full,
+.gallery .item.full-width,.gallery .item.wide,
 .digital-product-case .digital-case-image.lead-image,
-.video-gallery>.video-item:nth-child(1){grid-column:1/-1}
-.case-gallery>.item.offset,.gallery>.item.offset{grid-column:7/span 6}
+.video-gallery .video-item:nth-child(1){grid-column:1/-1}
+.case-gallery .item.offset,.gallery .item.offset{grid-column:7/span 6}
 .digital-product-case .digital-case-note{grid-column:span 6}
 
 /* Narrative copy aligns to the same half-grid as the gallery. */
@@ -1371,7 +1371,7 @@ main>*{min-width:0}
 
 /* Homepage projects: three equal units on desktop. */
 .home-page .gallery{grid-template-columns:repeat(12,minmax(0,1fr))}
-.home-page .gallery>.item{grid-column:span 4}
+.home-page .gallery .item{grid-column:span 4}
 
 /* Tablet: eight columns, with the same relationships and smaller gutters. */
 @media(min-width:701px) and (max-width:1024px){
@@ -1389,15 +1389,15 @@ main>*{min-width:0}
   .project-overview .overview-left,.facts>dl:first-child{grid-column:1/3!important}
   .project-overview .overview-right,.facts>dl:nth-child(2){grid-column:3/5!important}
   .project-overview .overview-description,.facts .desc{grid-column:5/9!important}
-  .case-gallery>.item,.gallery>.item,.video-gallery>.video-item,
+  .case-gallery .item,.gallery .item,.video-gallery .video-item,
   .digital-product-case .digital-case-image{grid-column:span 4}
-  .case-gallery>.item.third,.gallery>.item.third{grid-column:span 4}
-  .case-gallery>.item.offset,.gallery>.item.offset{grid-column:5/span 4}
+  .case-gallery .item.third,.gallery .item.third{grid-column:span 4}
+  .case-gallery .item.offset,.gallery .item.offset{grid-column:5/span 4}
   .case-layout>.case-copy.problem{grid-column:1/5}
   .case-layout>.case-copy.approach{grid-column:5/9}
   .case-layout>.case-copy.outcomes{grid-column:1/5}
   .template-case>.template-copy{grid-column:1/5}
-  .home-page .gallery>.item{grid-column:span 4}
+  .home-page .gallery .item{grid-column:span 4}
 }
 
 /* Mobile: four-column base grid; paired gallery images use two columns. */
@@ -1416,22 +1416,22 @@ main>*{min-width:0}
   .project-overview .overview-left,.facts>dl:first-child{grid-column:1/3!important;grid-row:auto}
   .project-overview .overview-right,.facts>dl:nth-child(2){grid-column:3/5!important;grid-row:auto}
   .project-overview .overview-description,.facts .desc{grid-column:1/-1!important;grid-row:auto}
-  .case-gallery>.item,.gallery>.item,.video-gallery>.video-item,
+  .case-gallery .item,.gallery .item,.video-gallery .video-item,
   .digital-product-case .digital-case-image{grid-column:span 2}
-  .case-gallery>.item.third,.gallery>.item.third{grid-column:span 2}
-  .case-gallery>.item.full,.case-gallery>.item.full-width,
-  .case-gallery>.item.wide,.gallery>.item.full,
-  .gallery>.item.full-width,.gallery>.item.wide,
+  .case-gallery .item.third,.gallery .item.third{grid-column:span 2}
+  .case-gallery .item.full,.case-gallery .item.full-width,
+  .case-gallery .item.wide,.gallery .item.full,
+  .gallery .item.full-width,.gallery .item.wide,
   .digital-product-case .digital-case-image.lead-image,
-  .video-gallery>.video-item:nth-child(1){grid-column:1/-1}
-  .case-gallery>.item.offset,.gallery>.item.offset{grid-column:3/span 2}
+  .video-gallery .video-item:nth-child(1){grid-column:1/-1}
+  .case-gallery .item.offset,.gallery .item.offset{grid-column:3/span 2}
   .digital-product-case .digital-case-note{grid-column:1/-1}
   .case-layout{row-gap:28px}
   .case-layout>.case-gallery,.case-layout>.case-copy.problem,
   .case-layout>.case-copy.approach,.case-layout>.case-copy.outcomes{grid-column:1/-1}
   .case-layout>.case-copy,.case-layout>.case-copy.outcomes{width:100%;max-width:none}
   .template-case>.template-copy{grid-column:1/-1;width:100%;max-width:none}
-  .home-page .gallery>.item{grid-column:1/-1}
+  .home-page .gallery .item{grid-column:1/-1}
   .digital-product-case .digital-case-gallery{gap:24px}
 }
 
