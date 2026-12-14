@@ -1292,3 +1292,151 @@ footer.site-footer .fine{
     max-width:none!important;
   }
 }
+
+
+/* ------------------------------------------------------------------
+   RESPONSIVE GRID SYSTEM
+   Shared alignment for project introductions, metadata, narratives and
+   galleries. Visual styling and content remain unchanged.
+   Desktop: 12 columns | Tablet: 8 columns | Mobile: 4 columns.
+   ------------------------------------------------------------------ */
+:root{
+  --grid-columns:12;
+  --grid-gap:clamp(16px,1.55vw,24px);
+  --page-gutter:clamp(24px,2.78vw,40px);
+  --grid-column:span 1;
+}
+html{box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}
+body{min-width:320px}
+main{min-width:0}
+main>*{min-width:0}
+
+/* Shared page edges and grid gutters. */
+.site-intro,
+.project-overview,.facts,
+.digital-product-case .digital-case-information,
+.case-layout,
+.case-gallery,.gallery,.video-gallery,
+.digital-product-case .digital-case-gallery{
+  column-gap:var(--grid-gap);
+}
+.site-intro,.project-overview,.facts,
+.digital-product-case .digital-case-information{
+  grid-template-columns:repeat(12,minmax(0,1fr));
+}
+
+/* Introductions and project metadata share the same column lines. */
+.site-intro-title,.site-intro-rule{grid-column:1/-1}
+.site-intro-meta-one{grid-column:1/3!important}
+.site-intro-meta-two{grid-column:3/6!important}
+.site-intro-description{grid-column:7/13!important;width:100%!important;max-width:60ch!important}
+.project-overview .overview-left,.facts>dl:first-child{grid-column:1/3!important;grid-row:1}
+.project-overview .overview-right,.facts>dl:nth-child(2){grid-column:3/6!important;grid-row:1}
+.project-overview .overview-description,.facts .desc{grid-column:7/13!important;grid-row:1;width:100%!important}
+
+/* Twelve-column image and narrative layouts. */
+.case-gallery,.gallery,.video-gallery,
+.digital-product-case .digital-case-gallery{
+  grid-template-columns:repeat(12,minmax(0,1fr));
+}
+.case-gallery>.item,.gallery>.item,.video-gallery>.video-item,
+.digital-product-case .digital-case-image{grid-column:span 6}
+.case-gallery>.item.third,.gallery>.item.third{grid-column:span 4}
+.case-gallery>.item.full,.case-gallery>.item.full-width,
+.case-gallery>.item.wide,.gallery>.item.full,
+.gallery>.item.full-width,.gallery>.item.wide,
+.digital-product-case .digital-case-image.lead-image,
+.video-gallery>.video-item:nth-child(1){grid-column:1/-1}
+.case-gallery>.item.offset,.gallery>.item.offset{grid-column:7/span 6}
+.digital-product-case .digital-case-note{grid-column:span 6}
+
+/* Narrative copy aligns to the same half-grid as the gallery. */
+.case-layout{
+  grid-template-columns:repeat(12,minmax(0,1fr));
+  column-gap:var(--grid-gap);
+}
+.case-layout>.case-gallery{grid-column:1/-1}
+.case-layout>.case-copy.problem{grid-column:1/7}
+.case-layout>.case-copy.approach{grid-column:7/13}
+.case-layout>.case-copy.outcomes{grid-column:1/7;max-width:none}
+.case-layout>.case-copy{padding:0;width:100%;min-width:0}
+.template-case{
+  display:grid;
+  grid-template-columns:repeat(12,minmax(0,1fr));
+  column-gap:var(--grid-gap);
+}
+.template-case>.template-image{grid-column:1/-1;min-width:0}
+.template-case>.template-copy{grid-column:1/7;width:100%;max-width:68ch}
+
+/* Homepage projects: three equal units on desktop. */
+.home-page .gallery{grid-template-columns:repeat(12,minmax(0,1fr))}
+.home-page .gallery>.item{grid-column:span 4}
+
+/* Tablet: eight columns, with the same relationships and smaller gutters. */
+@media(min-width:701px) and (max-width:1024px){
+  :root{--grid-columns:8;--grid-gap:clamp(14px,2vw,20px);--page-gutter:24px}
+  .site-intro,.project-overview,.facts,
+  .digital-product-case .digital-case-information,
+  .case-layout,.case-gallery,.gallery,.video-gallery,
+  .digital-product-case .digital-case-gallery,
+  .template-case,.home-page .gallery{
+    grid-template-columns:repeat(8,minmax(0,1fr));
+  }
+  .site-intro-meta-one{grid-column:1/3!important}
+  .site-intro-meta-two{grid-column:3/5!important}
+  .site-intro-description{grid-column:5/9!important}
+  .project-overview .overview-left,.facts>dl:first-child{grid-column:1/3!important}
+  .project-overview .overview-right,.facts>dl:nth-child(2){grid-column:3/5!important}
+  .project-overview .overview-description,.facts .desc{grid-column:5/9!important}
+  .case-gallery>.item,.gallery>.item,.video-gallery>.video-item,
+  .digital-product-case .digital-case-image{grid-column:span 4}
+  .case-gallery>.item.third,.gallery>.item.third{grid-column:span 4}
+  .case-gallery>.item.offset,.gallery>.item.offset{grid-column:5/span 4}
+  .case-layout>.case-copy.problem{grid-column:1/5}
+  .case-layout>.case-copy.approach{grid-column:5/9}
+  .case-layout>.case-copy.outcomes{grid-column:1/5}
+  .template-case>.template-copy{grid-column:1/5}
+  .home-page .gallery>.item{grid-column:span 4}
+}
+
+/* Mobile: four-column base grid; paired gallery images use two columns. */
+@media(max-width:700px){
+  :root{--grid-columns:4;--grid-gap:14px;--page-gutter:20px}
+  .site-intro,.project-overview,.facts,
+  .digital-product-case .digital-case-information,
+  .case-layout,.case-gallery,.gallery,.video-gallery,
+  .digital-product-case .digital-case-gallery,
+  .template-case,.home-page .gallery{
+    grid-template-columns:repeat(4,minmax(0,1fr));
+  }
+  .site-intro-meta-one{grid-column:1/3!important}
+  .site-intro-meta-two{grid-column:3/5!important}
+  .site-intro-description{grid-column:1/-1!important;width:100%!important;max-width:none!important}
+  .project-overview .overview-left,.facts>dl:first-child{grid-column:1/3!important;grid-row:auto}
+  .project-overview .overview-right,.facts>dl:nth-child(2){grid-column:3/5!important;grid-row:auto}
+  .project-overview .overview-description,.facts .desc{grid-column:1/-1!important;grid-row:auto}
+  .case-gallery>.item,.gallery>.item,.video-gallery>.video-item,
+  .digital-product-case .digital-case-image{grid-column:span 2}
+  .case-gallery>.item.third,.gallery>.item.third{grid-column:span 2}
+  .case-gallery>.item.full,.case-gallery>.item.full-width,
+  .case-gallery>.item.wide,.gallery>.item.full,
+  .gallery>.item.full-width,.gallery>.item.wide,
+  .digital-product-case .digital-case-image.lead-image,
+  .video-gallery>.video-item:nth-child(1){grid-column:1/-1}
+  .case-gallery>.item.offset,.gallery>.item.offset{grid-column:3/span 2}
+  .digital-product-case .digital-case-note{grid-column:1/-1}
+  .case-layout{row-gap:28px}
+  .case-layout>.case-gallery,.case-layout>.case-copy.problem,
+  .case-layout>.case-copy.approach,.case-layout>.case-copy.outcomes{grid-column:1/-1}
+  .case-layout>.case-copy,.case-layout>.case-copy.outcomes{width:100%;max-width:none}
+  .template-case>.template-copy{grid-column:1/-1;width:100%;max-width:none}
+  .home-page .gallery>.item{grid-column:1/-1}
+  .digital-product-case .digital-case-gallery{gap:24px}
+}
+
+/* Keep full-bleed rules and imagery intentional while preventing grid overflow. */
+.site-intro-rule{width:calc(100% + 2 * var(--page-gutter));margin-left:calc(-1 * var(--page-gutter));margin-right:calc(-1 * var(--page-gutter))}
+.case-gallery img,.gallery img,.video-gallery img,
+.digital-product-case .digital-case-gallery img,
+.template-case img{max-width:100%;height:auto}
