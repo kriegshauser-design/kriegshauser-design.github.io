@@ -1,5 +1,5 @@
 :root{
-  --bg:#f9f6ee;
+  --bg:#ffffff;
   --ink:#171717;
   --muted:#444444;
   --mute:var(--muted);
@@ -386,7 +386,7 @@ main::after{
 /* ------------------------------------------------------------------
    SITE FOOTER COMPONENT — contact links and page-end navigation
    ------------------------------------------------------------------ */
-footer{display:block;width:100%;margin:100px 0 0;padding:0;border:0;background:var(--bg,#faf6ed);color:var(--ink,#171717)}
+footer{display:block;width:100%;margin:100px 0 0;padding:0;border:0;background:var(--bg,#ffffff);color:var(--ink,#171717)}
 footer .contact-kicker{border-top:1px solid var(--ink,#171717);padding:70px var(--pad,20px) 0;margin:0;font-size:10px;line-height:1.2;color:var(--ink,#171717)}
 footer .contact-links{display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:26px var(--pad,20px) 72px;margin:0}
 footer .contact-link{display:block;width:auto;max-width:100%;margin:0;padding:0;border:0;color:var(--ink,#171717);text-decoration:none;font-size:clamp(30px,4vw,64px);line-height:1.08;letter-spacing:-.045em;font-weight:400;text-transform:uppercase}
